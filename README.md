@@ -30,3 +30,4 @@ I ran into a few bumps working with Svelte’s reactivity and routing syntax. By
 - No bulk-delete functionality for albums or photos  
 - No confirmation modals before deleting items  
 - Albums and photos listings are not paginated  
+- No TS, only JS
