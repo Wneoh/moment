@@ -1,0 +1,47 @@
+-- 1) Users
+CREATE TABLE `user` (
+  `id`           VARCHAR(255) PRIMARY KEY,
+  `age`          INT           NULL,
+  `username`     VARCHAR(32)   NOT NULL UNIQUE,
+  `password_hash` VARCHAR(255) NOT NULL
+);
+
+-- 2) Sessions
+CREATE TABLE `session` (
+  `id`         VARCHAR(255) PRIMARY KEY,
+  `user_id`    VARCHAR(255) NOT NULL,
+  `expires_at` DATETIME     NOT NULL,
+  INDEX (`user_id`),
+  CONSTRAINT `fk_session_user`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `user` (`id`)
+    ON DELETE CASCADE
+);
+
+-- 3) Albums
+CREATE TABLE `album` (
+  `id`        VARCHAR(255) PRIMARY KEY,
+  `user_id`   VARCHAR(255) NOT NULL,
+  `title`     VARCHAR(255) NOT NULL,
+  `cover_url` TEXT         NOT NULL,
+  `created_at` DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (`user_id`),
+  CONSTRAINT `fk_album_user`
+    FOREIGN KEY (`user_id`)
+    REFERENCES `user` (`id`)
+    ON DELETE CASCADE
+);
+
+-- 4) Photos
+CREATE TABLE `photo` (
+  `id`          VARCHAR(255) PRIMARY KEY,
+  `album_id`    VARCHAR(255) NOT NULL,
+  `title`       VARCHAR(255) NOT NULL,
+  `url`         TEXT         NOT NULL,
+  `uploaded_at` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (`album_id`),
+  CONSTRAINT `fk_photo_album`
+    FOREIGN KEY (`album_id`)
+    REFERENCES `album` (`id`)
+    ON DELETE CASCADE
+);
